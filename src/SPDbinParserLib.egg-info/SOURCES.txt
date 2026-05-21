@@ -11,6 +11,5 @@ src/SPDbinParserLib/manufacturers.py
 src/SPDbinParserLib.egg-info/PKG-INFO
 src/SPDbinParserLib.egg-info/SOURCES.txt
 src/SPDbinParserLib.egg-info/dependency_links.txt
-src/SPDbinParserLib.egg-info/entry_points.txt
 src/SPDbinParserLib.egg-info/requires.txt
 src/SPDbinParserLib.egg-info/top_level.txt

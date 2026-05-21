@@ -1,12 +1,12 @@
 from ctypes import c_byte, c_ubyte
 from crc import Calculator, Crc32
 
-from jedecSpeeds import jedecSpeeds
-from manufacturers import manufacturers
-from ddrTypes import ddrTypes
-from capacityMap import capacityMap
-from capacityMapD5 import capacityMapD5
-from dimmTypes import dimmTypes
+from .jedecSpeeds import jedecSpeeds
+from .manufacturers import manufacturers
+from .ddrTypes import ddrTypes
+from .capacityMap import capacityMap
+from .capacityMapD5 import capacityMapD5
+from .dimmTypes import dimmTypes
 
 __author__ = "Artyom Skibitskiy https://github.com/arty1223"
 
