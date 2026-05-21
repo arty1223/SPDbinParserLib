@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/SPDbinParserLib/_SPDbinParserLib.py
+src/SPDbinParserLib/__init__.py
+src/SPDbinParserLib/capacityMap.py
+src/SPDbinParserLib/capacityMapD5.py
+src/SPDbinParserLib/ddrTypes.py
+src/SPDbinParserLib/dimmTypes.py
+src/SPDbinParserLib/jedecSpeeds.py
+src/SPDbinParserLib/manufacturers.py
+src/SPDbinParserLib.egg-info/PKG-INFO
+src/SPDbinParserLib.egg-info/SOURCES.txt
+src/SPDbinParserLib.egg-info/dependency_links.txt
+src/SPDbinParserLib.egg-info/entry_points.txt
+src/SPDbinParserLib.egg-info/requires.txt
+src/SPDbinParserLib.egg-info/top_level.txt

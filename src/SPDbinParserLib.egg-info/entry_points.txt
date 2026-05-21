@@ -1,0 +1,8 @@
+[console_scripts]
+my-lib = my_library.cli:main
+
+[gui_scripts]
+my-lib-gui = my_library.gui:main
+
+[my_plugin_system]
+my_plugin = my_library.plugins:MyPlugin

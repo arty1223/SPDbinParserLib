@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SPDbinParserLib"
+version = "0.1.0"
+description = "spd binaries parser"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Artyom Skibitskiy arty1223"},
+]
+maintainers = [
+    {name = "Artyom Skibitskiy arty1223"}
+]
+keywords = ["library", "utilities"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: OS Independent",
+]
+
+# Основные зависимости
+dependencies = [
+    "crc"
+]
+
+
+# URL проекта
+[project.urls]
+Homepage = "https://github.com/arty1223/SPDbinParserLib"
+
+# Точки входа (консольные скрипты)
+[project.scripts]
+my-lib = "my_library.cli:main"
+
+# GUI скрипты (для оконных приложений)
+[project.gui-scripts]
+my-lib-gui = "my_library.gui:main"
+
+# Плагины для других библиотек
+[project.entry-points."my_plugin_system"]
+my_plugin = "my_library.plugins:MyPlugin"
+
+# Настройки для setuptools
+[tool.setuptools]
+# Где искать пакеты
+package-dir = {"" = "src"}
+packages = {find = {where = ["src"]}}

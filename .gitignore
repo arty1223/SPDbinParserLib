@@ -1,0 +1,11 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+bin
+include
+lib
+pyenv.cfg
+DDR*
+!ddrTypes.py
+__pycache__
+.DS_Store
+pyvenv.cfg
+requirements.txt
