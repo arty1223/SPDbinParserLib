@@ -53,8 +53,8 @@ def parseSPD(content: bytes) -> dict:
         'filename': 'DDR_TYPE_DIMM_TYPE_MANUFACTURER_PARTNUMBER_CRC32.bin'}</code>
     """
     crcCalc = Calculator(Crc32.CRC32)
-    spd_details = {}
-    try:
+    spd_details = dict.fromkeys(["ddr_type","dimm_type","manufacturer","capacity","part_number","base_speed_grade","max_speed_grade","CRC32","crc","filename"])
+    try:        
         ddr_type = content[2]  # тип ддр
         spd_details["ddr_type"] = ddrTypes[str(ddr_type)]
         ddr_type = spd_details["ddr_type"][spd_details["ddr_type"].find("DDR") + 3]
@@ -178,11 +178,18 @@ def parseSPD(content: bytes) -> dict:
                     speed_grade[2] = 2_000 / tCKmin // 100 * 100 
                 
             case _:
-                raise ("unknown ddr type")
+                spd_details["ddr_type"] = f"Unknown: {ddr_type}"
+                return spd_details
 
         dimm_type = content[3] & 0b1111
-        spd_details["dimm_type"] = dimmTypes[ddr_type + str(dimm_type)]
-        spd_details["manufacturer"] = manufacturers[str(((manLb & ~0x80) << 8) + manHb)]
+        try:
+            spd_details["dimm_type"] = dimmTypes[ddr_type + str(dimm_type)]
+        except KeyError:
+            spd_details["dimm_type"] = f"Unknown: {dimm_type}"
+        try:
+            spd_details["manufacturer"] = manufacturers[str(((manLb & ~0x80) << 8) + manHb)]
+        except KeyError:
+            spd_details["manufacturer"] = f'Unknown (JEDEC ID: {hex(((manLb & ~0x80) << 8) + manHb)})'
         spd_details["capacity"] = capacity  # В ГБ
         part_number = part_number.replace(b'\x00', b'')
         spd_details["part_number"] = part_number.decode("utf-8", errors="ignore").rstrip()
