@@ -31,6 +31,8 @@ def calc_tCKavg(mtb: int,ftb: int) -> float:
 def correct_speed(speed_mts: float) -> int: #rounds speed to the closest value from jedecSpeeds
     closest = min(jedecSpeeds, key=lambda x: abs(x - speed_mts))
     if abs(closest - speed_mts) / speed_mts > 0.05:
+        if speed_mts > 15000:
+            return 0
         return int(round(speed_mts))
     return closest
 
