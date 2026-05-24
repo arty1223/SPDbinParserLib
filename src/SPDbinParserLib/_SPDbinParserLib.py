@@ -200,7 +200,11 @@ def parseSPD(content: bytes) -> dict:
         spd_details["CRC32"] = crcCalc.checksum(content)
         spd_details["crc"] = crc
         spd_details["filename"] = f"{spd_details["ddr_type"].replace(' ','_')}_{spd_details["dimm_type"]}_{spd_details["manufacturer"]}_{spd_details['part_number']}_{hex(spd_details["CRC32"])}.bin"
-        
+        result = spd_details["filename"]
+        for i in spd_details["filename"]:
+            if i in '<>:"/\\|?* ':
+                result = result.replace(i, "_")
+        spd_details["filename"] = result
         # print(spd_details)
     except Exception as e:
         print(e)
